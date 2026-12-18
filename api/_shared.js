@@ -17,7 +17,7 @@ export function ramp(score) {
   return 'rgb(' + ca.map((v, k) => Math.round(v + (cb[k] - v) * t)).join(',') + ')';
 }
 
-export const inkOn = (score) => (score >= 52 ? '#FFDDE1' : '#241512');
+export const inkOn = (score) => (score >= 52 ? '#FFFFFF' : '#171311');
 
 export function band(score) {
   if (score < 10) return 'Raw';
@@ -25,7 +25,7 @@ export function band(score) {
   if (score < 50) return 'Medium';
   if (score < 70) return 'Well done';
   if (score < 90) return 'Cooked';
-  return 'Charcoal';
+  return 'Burnt';
 }
 
 export function readParams(req) {

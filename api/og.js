@@ -20,24 +20,23 @@ function loadFont(query) {
 export default {
   async fetch(req) {
     const { slug, me, host } = readParams(req);
-    const [job, font, text] = await Promise.all([getJob(slug), loadFont('Climate+Crisis'), loadFont('Instrument+Sans:wght@600')]);
-    const display = font ? 'Climate Crisis' : 'Instrument Sans';
-    const fonts = [];
+    const [job, font, text] = await Promise.all([getJob(slug), loadFont('Instrument+Sans:wght@700'), loadFont('Instrument+Sans:wght@600')]);
+        const fonts = [];
     if (text) fonts.push({ name: 'Instrument Sans', data: text, weight: 600, style: 'normal' });
-    if (font) fonts.push({ name: 'Climate Crisis', data: font, weight: 400, style: 'normal' });
+    if (font) fonts.push({ name: 'Instrument Sans', data: font, weight: 700, style: 'normal' });
     const rated = job && job.n > 0;
     const score = job ? (me ?? (rated ? Number(job.avg) : null)) : null;
     const bg = score === null ? '#FFDDE1' : ramp(score);
-    const ink = score === null ? '#241512' : inkOn(score);
+    const ink = score === null ? '#171311' : inkOn(score);
 
     let body;
     if (!job) {
       body = [
-        el({ fontFamily: display, fontSize: 100, lineHeight: 1.04, flexDirection: 'column' }, [
-          el({}, 'How cooked'), el({}, 'is your job?'),
+        el({ fontWeight: 700, fontSize: 112, lineHeight: 1.04, letterSpacing: -3, flexDirection: 'column' }, [
+          el({}, 'How cooked is'), el({}, 'your job by AI?'),
         ]),
         el({ fontSize: 40, marginTop: 36, maxWidth: 960, lineHeight: 1.3 },
-          'Rate any job from raw to charcoal. Watch the score move with every AI release.'),
+          'Tap to vote on any job, from raw to burnt. Watch the score move with every AI release.'),
       ];
     } else {
       const line = me !== null
@@ -46,7 +45,7 @@ export default {
       body = [
         el({ fontSize: 64, lineHeight: 1.1, maxWidth: 1040 }, job.title),
         el({ alignItems: 'flex-end', marginTop: 12 }, [
-          el({ fontFamily: display, fontSize: score === null ? 150 : 210, lineHeight: 1, flexShrink: 0 }, score === null ? '?' : `${Math.round(score)}%`),
+          el({ fontWeight: 700, fontSize: score === null ? 170 : 250, lineHeight: 1, letterSpacing: -6, flexShrink: 0 }, score === null ? '?' : `${Math.round(score)}%`),
           el({ fontSize: 46, marginLeft: 32, marginBottom: 26, flexShrink: 0 }, 'cooked by AI'),
         ]),
         el({ fontSize: 42, marginTop: 18 }, line),
@@ -57,7 +56,7 @@ export default {
       width: '100%', height: '100%', flexDirection: 'column', justifyContent: 'space-between',
       background: bg, color: ink, padding: '56px 72px', fontFamily: 'Instrument Sans',
     }, [
-      el({ fontFamily: display, fontSize: 30 }, 'Cooked Index'),
+      el({ fontWeight: 700, fontSize: 34 }, 'Cooked Index'),
       el({ flexDirection: 'column' }, body),
       el({ justifyContent: 'space-between', alignItems: 'center', fontSize: 30 }, [
         el({ flexShrink: 0 }, job ? 'How cooked is your job?' : 'Takes ten seconds. No sign-up.'),

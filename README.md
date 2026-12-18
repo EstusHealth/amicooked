@@ -1,6 +1,6 @@
 # Cooked Index
 
-A public poll: people rate how cooked each job is by AI, from 0 (raw) to 100 (charcoal).
+A public poll: people rate how cooked each job is by AI, on a six-level scale from raw to burnt (saved as a score out of 100).
 Every rating is stored with its date, so the chart shows the score moving over time against AI model releases.
 
 ## How it fits together

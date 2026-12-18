@@ -9,8 +9,8 @@ export default {
     const { slug, me, origin } = readParams(req);
     const job = await getJob(slug);
     const rated = job && job.n > 0;
-    let title = 'How cooked is your job? | Cooked Index';
-    let desc = 'Rate any job from raw to charcoal. Watch the score move with every AI release.';
+    let title = 'How cooked is your job by AI? | Cooked Index';
+    let desc = 'Tap to vote on how cooked each job is by AI. See the rankings and watch the score move with every AI release.';
     let url = origin + '/';
     let img = origin + '/api/og';
     if (job) {
