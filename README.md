@@ -5,7 +5,7 @@ Every rating is stored with its date, so the chart shows the score moving over t
 
 ## How it fits together
 
-- `public/` is the site: `index.html`, `styles.css`, `app.js`. No build step.
+- `public/` is the site: `app.html`, `styles.css`, `app.js`. No build step. It is named `app.html` (not `index.html`) so the home page can also be routed to the link-preview function for crawlers.
 - `api/og.js` draws the link-preview image for every job and every personal rating.
 - `api/share.js` is what link-preview crawlers (X, LinkedIn, Facebook, WhatsApp, Slack) see.
 - `vercel.json` sends crawlers to `api/share.js` and everyone else to the site.
