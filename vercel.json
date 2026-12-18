@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/j/:slug",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(bot|Bot|crawler|spider|facebookexternalhit|Facebot|WhatsApp|Slack|Discord|Telegram|LinkedIn|Pinterest|Cardyb|Embedly|Iframely|Skype|vkShare|Snapchat|Mastodon).*" }],
+      "destination": "/api/share?job=:slug"
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(bot|Bot|crawler|spider|facebookexternalhit|Facebot|WhatsApp|Slack|Discord|Telegram|LinkedIn|Pinterest|Cardyb|Embedly|Iframely|Skype|vkShare|Snapchat|Mastodon).*" }],
+      "destination": "/api/share"
+    },
+    { "source": "/j/:slug", "destination": "/index.html" }
+  ]
+}

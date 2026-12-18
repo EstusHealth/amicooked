@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How cooked is your job? | Cooked Index</title>
+<meta name="description" content="Rate any job from raw to charcoal. Watch the score move with every AI release.">
+<meta name="theme-color" content="#FFDDE1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cooked Index">
+<meta property="og:title" content="How cooked is your job?">
+<meta property="og:description" content="Rate any job from raw to charcoal. Watch the score move with every AI release.">
+<meta property="og:image" content="/api/og">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23C43D25'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23FFDDE1'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis:YEAR@1979..2050&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip" href="#rankings">Skip to rankings</a>
+
+<section class="stage" id="stage">
+  <header class="top">
+    <a class="mark" href="/" data-go="">Cooked Index</a>
+    <nav aria-label="Sections">
+      <a href="#timeline">Timeline</a>
+      <a href="#rankings">Rankings</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+  <div class="stage-body" id="stageBody">
+    <h1 class="hero">How cooked is your job?</h1>
+    <p class="sub">Loading the jobs.</p>
+  </div>
+</section>
+
+<main>
+  <section class="band" id="timeline">
+    <div class="wrap">
+      <h2 id="tlTitle">The index over time</h2>
+      <p class="lede" id="tlLede"></p>
+      <div class="tools" role="group" aria-label="Time range">
+        <button type="button" data-r="30" aria-pressed="false">30 days</button>
+        <button type="button" data-r="90" aria-pressed="false">90 days</button>
+        <button type="button" data-r="all" aria-pressed="true">All</button>
+      </div>
+      <div class="legend" id="legend" hidden></div>
+      <div class="chart" id="chart" tabindex="0" aria-label="Chart of the cooked score over time. Use the left and right arrow keys to step through dates."></div>
+      <details>
+        <summary>Show the numbers as a table</summary>
+        <div id="chartTable"></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="band" id="rankings">
+    <div class="wrap">
+      <h2>Rankings</h2>
+      <p class="lede" id="bcount"></p>
+      <div class="tools">
+        <label class="vh" for="bsort">Sort by</label>
+        <select id="bsort">
+          <option value="cooked">Most cooked</option>
+          <option value="raw">Least cooked</option>
+          <option value="votes">Most rated</option>
+          <option value="split">Most divisive</option>
+          <option value="movers">Biggest movers this week</option>
+        </select>
+        <label class="vh" for="bcat">Category</label>
+        <select id="bcat"><option value="">All categories</option></select>
+        <label class="vh" for="bq">Filter jobs</label>
+        <input id="bq" type="search" placeholder="Filter jobs" autocomplete="off">
+      </div>
+      <ol class="board" id="board"></ol>
+      <button type="button" class="btn ghost more" id="bmore" hidden></button>
+    </div>
+  </section>
+
+  <section class="band" id="about">
+    <div class="wrap">
+      <h2>How this works</h2>
+      <div class="cols">
+        <div>
+          <h3>What it is</h3>
+          <p>A running poll. Anyone can rate how cooked a job is by AI, from 0 (raw, untouched) to 100 (charcoal, gone). Every rating is saved with its date, so the chart shows the mood shifting as new AI models ship.</p>
+        </div>
+        <div>
+          <h3>How the score works</h3>
+          <p>A job's score is the average of all its ratings. The index is the average of every rating, smoothed over 7 days. You can rate each job once a day, so come back after the next big release.</p>
+        </div>
+        <div>
+          <h3>What it is not</h3>
+          <p>A forecast. These are opinions from whoever turns up. Treat it as a mood ring, not career advice. No sign-up, and no personal details are stored.</p>
+        </div>
+      </div>
+      <form class="suggest" id="sugForm">
+        <label for="sug"><strong>Job missing?</strong> Suggest it.</label>
+        <div class="tools">
+          <input id="sug" type="text" maxlength="60" placeholder="Job title" autocomplete="off" required>
+          <button type="submit">Send suggestion</button>
+        </div>
+        <p id="sugMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Cooked Index. Opinions, not predictions. AI release dates come from public trackers and can be a day or two off.</p>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>
